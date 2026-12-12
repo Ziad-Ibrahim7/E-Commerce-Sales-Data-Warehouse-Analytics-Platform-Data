@@ -21,6 +21,8 @@
 
 This project builds a cloud-based data engineering pipeline around the **Brazilian Olist e-commerce dataset**. It integrates order, customer, product, seller, payment and delivery information, applies data-quality transformations, and prepares curated dimensional tables for analytics.
 
+Dataset: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle).
+
 ## 🏗️ Architecture
 
 ```mermaid
@@ -73,7 +75,8 @@ Silver `final_orders`: **118,434 rows × 41 columns** (recorded result).
 ## 📁 Repository Structure
 
 ```text
-olist-azure-data-platform/
+E-Commerce-Sales-Data-Warehouse-Analytics-Platform-Data/
+├── data/                           # Olist CSVs + forEachinput.json
 ├── notebooks/
 │   └── Olist_Pipeline.ipynb        # Full Databricks notebook
 ├── src/pyspark/                    # Notebook cells exported in original order
@@ -96,7 +99,7 @@ Each exported file keeps its original notebook cell number (`cell_11_clean_order
 
 ## ▶️ How to Run
 
-1. Upload the Olist CSV files to the `Bronze/` folder of your ADLS Gen2 container.
+1. Run the Azure Data Factory pipeline (driven by `data/forEachinput.json`) to copy the CSV files into `Bronze/`.
 2. Configure a Unity Catalog Storage Credential and External Location for that container.
 3. Create a Databricks secret scope named `olist` with a `mongo_password` key.
 4. Import `notebooks/Olist_Pipeline.ipynb` into Databricks and run the cells top to bottom.
