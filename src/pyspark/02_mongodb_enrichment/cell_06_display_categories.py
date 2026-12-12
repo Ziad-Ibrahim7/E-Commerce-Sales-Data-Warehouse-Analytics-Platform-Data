@@ -1,1 +1,0 @@
-display(mongo_df)
